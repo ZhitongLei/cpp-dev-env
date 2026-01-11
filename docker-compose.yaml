@@ -1,0 +1,38 @@
+services:
+  # 服务名称，您可以根据项目更改
+  devcontainer:
+    # 告诉 Compose 构建当前目录下的 dockerfiles/Dockerfile
+    build:
+      context: .
+      dockerfile: dockerfiles/Dockerfile
+      # 使用 build-args 来设置 Dockerfile 中的 ARGs，例如 CMake 版本
+      args:
+        REINSTALL_CMAKE_VERSION_FROM_SOURCE: "3.22.2" # 确保此值与 Dockerfile 中的默认值一致或设置为您需要的版本
+
+    # 容器名称
+    container_name: cpp-dev-env
+
+    # 挂载卷。将主机当前目录 (./) 挂载到容器的 /workspaces/cpp-dev-env
+    # 这是 Dev Container 约定俗成的挂载路径，方便 VS Code/Devcontainers 扩展识别
+    volumes:
+      - /Users/xxx/Workplace:/home/vscode:cached
+      #- .:/workspaces/cpp-dev-env:cached
+
+    # 设置容器内的工作目录
+    # working_dir: /workspaces/cpp-dev-env
+    working_dir: /home/vscode
+
+    # [可选] 保持容器运行，即使没有在执行命令
+    # 这样可以方便地 attach 到一个运行中的容器
+    command: sleep infinity
+
+    # [可选] 运行时的用户，与基础镜像中的 `vscode` 用户保持一致
+    # 基础镜像 `mcr.microsoft.com/devcontainers/cpp` 默认用户是 `vscode`
+    user: vscode
+
+    # [可选] 端口映射，如果您有在容器中运行的应用程序（如 Web 服务器、调试器等）
+    ports:
+      - "8080:8080"
+
+    # [可选] 重启策略
+    # restart: unless-stopped
